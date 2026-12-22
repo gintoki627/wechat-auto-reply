@@ -49,8 +49,8 @@
 - **微信**：已登录的 PC 版微信（3.x 或 4.x）
 
 ```powershell
-git clone https://github.com/gintoki627/wxauto.git
-cd wxauto
+git clone https://github.com/gintoki627/wechat-auto-reply.git
+cd wechat-auto-reply
 
 # 创建并激活虚拟环境
 python -m venv .venv
