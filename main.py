@@ -37,7 +37,11 @@ from wx_win32 import (
     send_text_to_active_chat,
 )
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = (
+    os.path.dirname(os.path.abspath(sys.executable))
+    if getattr(sys, "frozen", False)
+    else os.path.dirname(os.path.abspath(__file__))
+)
 CONFIG_PATH = os.path.join(BASE_DIR, "config.json")
 STATE_PATH = os.path.join(BASE_DIR, ".window_state.json")
 LOG_PATH = os.path.join(BASE_DIR, "wxauto.log")

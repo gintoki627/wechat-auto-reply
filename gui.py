@@ -204,6 +204,17 @@ class WorkbenchApp(ctk.CTk):
     # 配置读写
     # ------------------------------------------------------------------
     def _load_cfg_safe(self) -> Dict[str, Any]:
+        if not os.path.exists(CONFIG_PATH):
+            example_path = os.path.join(os.path.dirname(CONFIG_PATH), "config.example.json")
+            if os.path.exists(example_path):
+                try:
+                    with open(example_path, "r", encoding="utf-8") as sf:
+                        data = json.load(sf)
+                    if isinstance(data, dict):
+                        save_json_atomic(CONFIG_PATH, data)
+                        return data
+                except Exception:
+                    pass
         if os.path.exists(CONFIG_PATH):
             try:
                 with open(CONFIG_PATH, "r", encoding="utf-8") as f:
@@ -1326,7 +1337,38 @@ class WorkbenchApp(ctk.CTk):
 
 
 def main() -> None:
+    import sys
+
     enable_dpi_awareness()
+    if "--self-test" in sys.argv:
+        import faulthandler
+
+        trace_path = os.path.join(os.path.dirname(CONFIG_PATH), ".selftest_trace.log")
+        tf = open(trace_path, "w", encoding="utf-8")
+        faulthandler.enable(tf)
+
+        def _t(msg: str) -> None:
+            tf.write(msg + "\n")
+            tf.flush()
+
+        _t("1: creating WorkbenchApp")
+        app = WorkbenchApp()
+        _t("2: withdraw + update")
+        app.withdraw()
+        app.update_idletasks()
+        _t("3: importing get_ocr_engine")
+        from wx_vision import get_ocr_engine
+
+        _t("4: init RapidOCR")
+        engine = get_ocr_engine()
+        assert engine is not None
+        _t("5: destroying app")
+        app.destroy()
+        _t("6: DONE")
+        tf.close()
+        with open(os.path.join(os.path.dirname(CONFIG_PATH), ".selftest_ok"), "w", encoding="utf-8") as f:
+            f.write("OK")
+        return
     app = WorkbenchApp()
     app.mainloop()
 

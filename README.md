@@ -42,7 +42,13 @@
 
 ## 🚀 快速开始
 
-### 1. 环境准备
+### 方式一：直接下载免安装版（推荐）
+
+前往 [Releases 页面](https://github.com/gintoki627/wechat-auto-reply/releases/latest) 下载 `wechat-auto-reply-v1.0.0-win64.zip`，解压后直接双击 **`wxauto-workbench.exe`** 即可打开「工作台」（首次启动会自动根据 `config.example.json` 生成 `config.json`，无需安装 Python）。
+
+### 方式二：从源码运行
+
+#### 1. 环境准备
 
 - **系统**：Windows 10 / 11
 - **Python**：**3.10 ~ 3.12**（`rapidocr_onnxruntime` 暂不支持 3.13+）
