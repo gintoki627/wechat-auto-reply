@@ -1,0 +1,49 @@
+{
+    "api": {
+        "base_url": "https://open.bigmodel.cn/api/paas/v4/",
+        "api_key": "",
+        "model": "glm-4-flash",
+        "temperature": 0.7,
+        "timeout_seconds": 20,
+        "max_retries": 2
+    },
+    "bot": {
+        "my_names": [
+            "你的群昵称或微信名"
+        ],
+        "check_interval_seconds": 1.0,
+        "settle_seconds": 0.35,
+        "cooldown_seconds": 3.0,
+        "max_history_turns": 6,
+        "auto_switch_red_badge": true,
+        "auto_lock_wechat_on_start": true,
+        "auto_hide_on_start": false,
+        "dry_run": false,
+        "reply_prefix": ""
+    },
+    "default_prompt": "你就是微信账号主人本人，正在用手机随手回消息。口语化、自然简短（1~2句），像真人聊天一样，不要客服腔、不要括号描写或Markdown格式，严禁暴露AI身份，直接输出要发出去的话。",
+    "friends": {
+        "好友备注A": {
+            "enabled": true,
+            "prompt": ""
+        }
+    },
+    "groups": {
+        "测试群名": {
+            "enabled": true,
+            "mode": "mention_only",
+            "extra_triggers": [],
+            "prompt": ""
+        }
+    },
+    "blacklist": [
+        "微信团队",
+        "文件传输助手",
+        "腾讯新闻",
+        "微信支付",
+        "服务通知",
+        "订阅号消息",
+        "公众号",
+        "服务号"
+    ]
+}
